@@ -258,15 +258,17 @@ interface GrammarListener extends ParseTreeListener {
 	 */
 	public function exitShortFor(Context\ShortForContext $context): void;
 	/**
-	 * Enter a parse tree produced by {@see GrammarParser::switchStmt()}.
+	 * Enter a parse tree produced by the `Switch`
+	 * labeled alternative in {@see GrammarParser::switchStmt()}.
 	 * @param $context The parse tree.
 	 */
-	public function enterSwitchStmt(Context\SwitchStmtContext $context): void;
+	public function enterSwitch(Context\SwitchContext $context): void;
 	/**
-	 * Exit a parse tree produced by {@see GrammarParser::switchStmt()}.
+	 * Exit a parse tree produced by the `Switch` labeled alternative
+	 * in {@see GrammarParser::switchStmt()}.
 	 * @param $context The parse tree.
 	 */
-	public function exitSwitchStmt(Context\SwitchStmtContext $context): void;
+	public function exitSwitch(Context\SwitchContext $context): void;
 	/**
 	 * Enter a parse tree produced by {@see GrammarParser::caseClause()}.
 	 * @param $context The parse tree.

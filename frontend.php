@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Editor de Código</title>
+    <title>Interpreter GO</title>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
@@ -407,7 +407,7 @@
 
 
     <div class="topbar">
-        <span class="topbar-title">Interpreter</span>
+        <span class="topbar-title">Interpreter GO</span>
 
         <button class="btn btn-default" onclick="nuevoArchivo()" title="Nuevo Archivo">
             📄 Nuevo Archivo
@@ -439,7 +439,7 @@
 
 
             <div class="panel">
-                <div class="panel-header">Editor de Código</div>
+                <div class="panel-header">Editor de Codigo</div>
                 <div class="editor-wrap">
                     <textarea id="codeEditor"></textarea>
                 </div>
@@ -757,8 +757,13 @@
         }
 
         function descargarResultado() {
-            const txt = document.getElementById('consola').textContent;
+            if (!lastResponse) {
+                mostrarToast('Ejecuta el código primero.');
+                return;
+            }
+            const txt = lastResponse.console || '(Sin salida)';
             descargarTxt(txt, 'resultado.txt');
+            mostrarToast('Descargando resultado.txt');
         }
 
         function descargarErrores() {

@@ -223,13 +223,14 @@ interface GrammarVisitor extends ParseTreeVisitor
 	public function visitShortFor(Context\ShortForContext $context);
 
 	/**
-	 * Visit a parse tree produced by {@see GrammarParser::switchStmt()}.
+	 * Visit a parse tree produced by the `Switch` labeled alternative
+	 * in {@see GrammarParser::switchStmt()}.
 	 *
-	 * @param Context\SwitchStmtContext $context The parse tree.
+	 * @param Context\SwitchContext $context The parse tree.
 	 *
 	 * @return mixed The visitor result.
 	 */
-	public function visitSwitchStmt(Context\SwitchStmtContext $context);
+	public function visitSwitch(Context\SwitchContext $context);
 
 	/**
 	 * Visit a parse tree produced by {@see GrammarParser::caseClause()}.

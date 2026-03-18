@@ -307,14 +307,14 @@ class GrammarBaseListener implements GrammarListener
 	 *
 	 * The default implementation does nothing.
 	 */
-	public function enterSwitchStmt(Context\SwitchStmtContext $context): void {}
+	public function enterSwitch(Context\SwitchContext $context): void {}
 
 	/**
 	 * {@inheritdoc}
 	 *
 	 * The default implementation does nothing.
 	 */
-	public function exitSwitchStmt(Context\SwitchStmtContext $context): void {}
+	public function exitSwitch(Context\SwitchContext $context): void {}
 	/**
 	 * {@inheritdoc}
 	 *

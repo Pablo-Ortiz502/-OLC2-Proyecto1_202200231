@@ -37,6 +37,7 @@ use Context\EqNotEqContext;
 use Context\MoreLessEqContext;
 use Context\ProgramContext;
 use Context\BlockContext;
+use Context\CaseRangeContext;
 use Context\FunArrayTypeContext;
 use Context\FuncArrayDecContext;
 use Context\FuncParamDecContext;
@@ -61,6 +62,8 @@ use Context\ReturnStmtContext;
 use Context\ShortArrayDecContext;
 use Context\SimpleFuncContext;
 use Context\SubSContext;
+use Context\SwitchContext;
+use Context\SwitchRangeContext;
 use Context\SwitchStmtContext;
 
 
@@ -674,7 +677,9 @@ class Interpreter extends GrammarBaseVisitor
 
 
     //----------------------------switch----------------------------------
-    public function visitSwitchStmt(SwitchStmtContext $context)
+
+
+    public function visitSwitch(SwitchContext $context)
     {
         $condition = $this->visit($context->expr());
         $caluses = $context->caseClause();
@@ -2373,6 +2378,16 @@ class Interpreter extends GrammarBaseVisitor
 
         if ($left && $op === "||") {
             return true;
+        }
+
+        if ($op === "xor") {
+            if ($right === false && $left === true) {
+                return true;
+            }
+            if ($right === true && $left === false) {
+                return true;
+            }
+            return false;
         }
 
         return match ($op) {

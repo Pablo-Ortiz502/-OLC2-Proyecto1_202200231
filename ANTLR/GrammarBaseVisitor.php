@@ -261,7 +261,7 @@ class GrammarBaseVisitor extends AbstractParseTreeVisitor implements GrammarVisi
 	 * The default implementation returns the result of calling
 	 * {@see self::visitChildren()} on `context`.
 	 */
-	public function visitSwitchStmt(Context\SwitchStmtContext $context)
+	public function visitSwitch(Context\SwitchContext $context)
 	{
 	    return $this->visitChildren($context);
 	}

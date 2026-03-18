@@ -46,7 +46,9 @@ forStmt:
 	| FOR expr block					# MidFor
 	| FOR block							# ShortFor;
 
-switchStmt: SWITCH expr '{' caseClause+ defaultClause? '}';
+switchStmt:
+	SWITCH expr '{' caseClause+ defaultClause? '}' # Switch;
+
 caseClause: CASE lval ':' stmts;
 defaultClause: DEFAULT ':' stmts;
 
@@ -80,7 +82,7 @@ expr:
 	| '!' expr									# Not
 	| expr op = ('==' | '!=') expr				# EqNotEq
 	| expr op = ('>=' | '<=' | '>' | '<') expr	# MoreLessEq
-	| expr op = ('&&' | '||') expr				# AndOr
+	| expr op = ('&&' | '||' | 'xor') expr		# AndOr
 	| '(' expr ')'								# Parens
 	| vals										# va
 	| reserved									# re;
